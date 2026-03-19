@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Eid Surprise - Ashraf Shabir</title>
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --bg-black: #050505;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background: var(--bg-black);
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden;
+            font-family: 'Arial Black', sans-serif;
+            perspective: 2000px;
+        }
+
+        /* --- Ambient Neon Background Glow --- */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 150%; height: 150%;
+            background: radial-gradient(circle, rgba(57, 255, 20, 0.1) 0%, rgba(255, 0, 255, 0.05) 50%, transparent 100%);
+            z-index: -1;
+        }
+
+        /* --- 3D Flip System --- */
+        .card-container {
+            width: 90%; max-width: 400px; height: 580px;
+            position: relative; transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d; cursor: pointer;
+        }
+
+        .flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 35px;
+            border: 3px solid var(--neon-green);
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: space-around; padding: 30px; box-sizing: border-box;
+            background: #000;
+        }
+
+        /* --- Front Side: Gift --- */
+        .card-front {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 25px var(--neon-pink), inset 0 0 15px var(--neon-pink);
+        }
+
+        .gift-img-frame {
+            width: 280px; height: 280px;
+            filter: drop-shadow(0 0 20px var(--neon-cyan));
+            animation: bounce 2s infinite ease-in-out;
+        }
+        .gift-img-frame img { width: 100%; height: 100%; object-fit: contain; }
+
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+        .click-blink {
+            font-size: 1.8rem; font-weight: 900; color: #fff;
+            text-transform: uppercase; letter-spacing: 5px;
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+            animation: blink 0.8s infinite; margin-bottom: 20px;
+        }
+
+        /* --- Back Side: Big Picture Vibe --- */
+        .card-back {
+            transform: rotateY(180deg);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px var(--neon-cyan), inset 0 0 15px var(--neon-cyan);
+            background: linear-gradient(180deg, #000 0%, #001a1a 100%);
+        }
+
+        /* --- Bari Picture ki Jagah (Circle) --- */
+        .daughter-big-frame {
+            width: 260px; height: 260px; /* Piche se bara size */
+            border-radius: 50%; border: 6px solid #fff;
+            overflow: hidden; margin: 0;
+            box-shadow: 0 0 35px var(--neon-pink), 0 0 15px #fff;
+            position: relative; top: -10px; /* Thora aur upper alignment */
+        }
+        .daughter-big-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        .neon-message {
+            color: #fff; font-size: 1.5rem; text-align: center;
+            font-weight: bold; line-height: 1.4;
+            text-shadow: 0 0 8px var(--neon-green);
+            margin: 0;
+        }
+
+        .shokh-eid-mubarak {
+            font-size: 3.5rem; font-weight: 900;
+            background: linear-gradient(to right, var(--neon-green), var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin: 0; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+            text-transform: uppercase;
+        }
+
+        .end-thanks {
+            color: var(--neon-pink); font-weight: bold;
+            font-size: 1.3rem; letter-spacing: 2px;
+            border: 2px solid var(--neon-pink);
+            padding: 5px 25px; border-radius: 12px;
+            box-shadow: 0 0 12px var(--neon-pink); margin: 0;
+        }
+
+        @keyframes blink { 50% { opacity: 0.3; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="masterEidCard" onclick="this.classList.toggle('flipped')">
+        
+        <div class="card-face card-front">
+            <div class="gift-img-frame">
+                <img src="gift.png" alt="Closed Gift">
+            </div>
+            <div class="click-blink">CLICK ON GIFT 🎁</div>
+        </div>
+
+        <div class="card-face card-back">
+            <div class="daughter-big-frame">
+                <img src="beti.jpg" alt="Surprise Picture">
+            </div>
+            
+            <p class="neon-message">Meri Taraf sy Ap ko or <br> ap ky ghar waloon ko</p>
+            <h1 class="shokh-eid-mubarak">EID MUBARAK</h1>
+            
+            <div class="end-thanks">THANK YOU</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
